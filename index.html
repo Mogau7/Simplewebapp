@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Guess The Number</title>
+
+    <style>
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .game-box {
+            background-color: rgba(255,255,255,0.1);
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        input {
+            padding: 10px;
+            width: 100px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        h1 {
+            color: gold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="game-box">
+
+    <h1>🎮 Guess The Number</h1>
+
+    <p>Select Difficulty:</p>
+
+    <select id="difficulty" onchange="setDifficulty()">
+        <option value="10">Easy (1 - 10)</option>
+        <option value="50">Medium (1 - 50)</option>
+        <option value="100">Hard (1 - 100)</option>
+    </select>
+
+    <p id="rangeText">
+        I'm thinking of a number between 1 and 10.
+    </p>
+
+    <input type="number" id="guess">
+
+    <br><br>
+
+    <button onclick="checkGuess()">
+        Guess
+    </button>
+
+    <button onclick="newGame()">
+        New Game
+    </button>
+
+    <p id="result"></p>
+
+    <p id="hint"></p>
+
+    <p>
+        Attempts:
+        <span id="attempts">0</span>
+    </p>
+
+    <p>
+        Score:
+        <span id="score">100</span>
+    </p>
+
+</div>
+
+<script>
+
+let maxNumber = 10;
+
+let secretNumber = Math.floor(Math.random() * maxNumber) + 1;
+
+let attempts = 0;
+
+let score = 100;
+
+function setDifficulty() {
+
+    maxNumber =
+        Number(document.getElementById("difficulty").value);
+
+    secretNumber =
+        Math.floor(Math.random() * maxNumber) + 1;
+
+    attempts = 0;
+
+    score = 100;
+
+    document.getElementById("attempts").innerHTML = attempts;
+
+    document.getElementById("score").innerHTML = score;
+
+    document.getElementById("rangeText").innerHTML =
+        "I'm thinking of a number between 1 and " + maxNumber + ".";
+
+    document.getElementById("result").innerHTML = "";
+
+    document.getElementById("hint").innerHTML = "";
+}
+
+function checkGuess() {
+
+    let userGuess =
+        Number(document.getElementById("guess").value);
+
+    attempts++;
+
+    document.getElementById("attempts").innerHTML = attempts;
+
+    if (userGuess === secretNumber) {
+
+        document.getElementById("result").innerHTML =
+            "🎉 Correct! The number was " + secretNumber;
+
+        document.getElementById("hint").innerHTML =
+            "You win!";
+
+    }
+
+    else if (userGuess < secretNumber) {
+
+        document.getElementById("result").innerHTML =
+            "❌ Wrong!";
+
+        document.getElementById("hint").innerHTML =
+            "⬆️ Hint: Try a higher number.";
+
+        score -= 10;
+
+    }
+
+    else {
+
+        document.getElementById("result").innerHTML =
+            "❌ Wrong!";
+
+        document.getElementById("hint").innerHTML =
+            "⬇️ Hint: Try a lower number.";
+
+        score -= 10;
+
+    }
+
+    if (score < 0) {
+
+        score = 0;
+
+    }
+
+    document.getElementById("score").innerHTML = score;
+}
+
+function newGame() {
+
+    secretNumber =
+        Math.floor(Math.random() * maxNumber) + 1;
+
+    attempts = 0;
+
+    score = 100;
+
+    document.getElementById("guess").value = "";
+
+    document.getElementById("attempts").innerHTML = attempts;
+
+    document.getElementById("score").innerHTML = score;
+
+    document.getElementById("result").innerHTML = "";
+
+    document.getElementById("hint").innerHTML = "";
+
+}
+
+</script>
+
+</body>
+</html>
